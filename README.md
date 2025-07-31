@@ -1,4 +1,4 @@
-# LSDBench: Long-video Sampling Dilemma Benchmark
+# LSDBench: Long-video Sampling Dilemma Benchmark (ICCV2025)
 
 
 A benchmark that focuses on the sampling dilemma in long-video tasks. Through well-designed tasks, it evaluates the sampling efficiency of long-video VLMs.
@@ -13,6 +13,11 @@ Huggingface: [🤗 LSDBench](https://huggingface.co/datasets/TainU/LSDBench)
 </div>
 
 ***(Left)** In Q1, identifying a camera wearer's visited locations requires analyzing the entire video. However, key frames are sparse, so sampling one frame per minute often provides enough information. In contrast, Q2 examines the packing order during checkout, requiring high-resolution sampling to capture rapid actions. **(Right)** **Sampling Dilemma** emerges in tasks like Q2: a low sampling density fails to provide sufficient visual cues for accurate answers, while a high sampling density results in redundant frames, significantly slowing inference speed. This challenge underscores the need for adaptive sampling strategies, especially for tasks with high necessary sampling density.*
+
+## News
+
+- We now support [lmms-eval](https://github.com/EvolvingLMMs-Lab/lmms-eval/tree/main) for more convenient evaluation.
+- 🎉🎉 Congratulations! Our work has been accepted by ICCV2025.
 
 ## Contents
 
@@ -88,6 +93,21 @@ Example:
 ```
 
 ## Evaluation on LSDBench
+
+We have support evaluation using [lmms-eval](https://github.com/EvolvingLMMs-Lab/lmms-eval/tree/main) now, see the [lmms-eval](https://github.com/EvolvingLMMs-Lab/lmms-eval/tree/main) repositary for installation detail. An example to evaluate Qwen2.5-VL on LSDBench using lmms-eval is: 
+```bash
+accelerate launch --num_processes 8 -m lmms_eval \
+--model qwen2_5_vl \
+--model_args pretrained=Qwen/Qwen2.5-VL-7B-Instruct,,max_pixels=12845056,max_num_frames=32,attn_implementation=flash_attention_2 \
+--tasks lsdbench \
+--batch_size 1 \
+--log_samples \
+--log_samples_suffix lsdbench \
+--output_path ./logs/
+# you can delete "attn_implementation=flash_attention_2" if you have not install flash attention 2
+```
+
+Or it is also possible to follow our default evaluation steps:
 
 ### 1. Setup Environment
 
@@ -211,6 +231,10 @@ dataset is reported in the ”Frames” column, along with the
 corresponding sampling density (SD)._
 
 More results can be found in the [paper](https://arxiv.org/abs/2503.12496).
+
+## TODO
+
+- [ ] Release LSDBench v1.5, which has more tasks, larger size, and manual filtering.    
 
 ## Citation
 
