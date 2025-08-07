@@ -232,6 +232,36 @@ corresponding sampling density (SD)._
 
 More results can be found in the [paper](https://arxiv.org/abs/2503.12496).
 
+
+## SGFS Sampling Module
+
+The `SGFS` (Semantic-Guided Frame Selector) is a module designed to sample frames from videos, aiming to enhance the efficiency of long-video processing. It selects frames with high visual information content using dynamic programming and a feature similarity matrix.
+
+### Usage
+
+The implementation of the `SGFS` sampling module is located in the `evaluation/models/video_utils.py` file, specifically in the `sgfs_sampling` function.
+
+Below is a simple example of how to use the `sgfs_sampling` (maybe in your own project):
+
+```python
+from evaluation.models.video_utils import VideoFrameSampler
+
+# Initialize VideoFrameSampler
+sampler = VideoFrameSampler(clip_model_name="openai/clip-vit-base-patch32")
+
+# Sample frames using sgfs_sampling
+selected_frames_idx_list = sampler.sgfs_sampling(
+    video_input="path/to/video.mp4",  # Path to video file or VideoReader instance
+    num_samples=10,                   # Number of frames to sample. This parameter is mutually exclusive with `keep_ratio`.
+    keep_ratio=0.5,                   # Ratio of frames to keep. This parameter is mutually exclusive with `num_samples`.
+    initial_frames=20,                # Number of initial uniform samples. This parameter is mutually exclusive with `initial_fps`.
+    initial_fps=2.0,                  # FPS for initial sampling. This parameter is mutually exclusive with `initial_frames`.
+    length_penalty=0.1,               # Penalty for temporal distance between frames
+    length_penalty_exponent=1.0       # Exponent for the length penalty
+)
+```
+
+
 ## TODO
 
 - [ ] Release LSDBench v1.5, which has more tasks, larger size, and manual filtering.    
